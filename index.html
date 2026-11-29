@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wanderers PK | Explore Northern Pakistan</title>
+  <meta name="description" content="Small-group trips to Swat, Hunza and Naran with local guides, comfortable stays and honest prices.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --pine: #0c2f2c;
+      --teal: #0f766e;
+      --glacier: #eaf3f1;
+      --apricot: #f4a63a;
+      --apricot-deep: #d98512;
+      --ink: #17302e;
+      --bs-body-font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --bs-body-color: var(--ink);
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { background: #fff; }
+    .font-display { font-family: 'Young Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+    .text-teal { color: var(--teal) !important; }
+
+    /* Buttons */
+    .btn-apricot { background: var(--apricot); color: var(--pine); border: 0; font-weight: 700; }
+    .btn-apricot:hover, .btn-apricot:focus { background: var(--apricot-deep); color: #fff; }
+    .btn-pine { background: var(--pine); color: #fff; border: 0; font-weight: 700; }
+    .btn-pine:hover, .btn-pine:focus { background: var(--teal); color: #fff; }
+
+    /* Navbar */
+    .navbar { background: rgba(255,255,255,.94); backdrop-filter: blur(8px); }
+    .navbar-brand { color: var(--pine); font-size: 1.4rem; }
+    .navbar-brand i { color: var(--apricot-deep); }
+    .nav-link { font-weight: 500; }
+    .nav-link:hover { color: var(--teal); }
+
+    /* Hero */
+    .hero {
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      background:
+        linear-gradient(95deg, rgba(12,47,44,.94) 0%, rgba(12,47,44,.78) 42%, rgba(12,47,44,.10) 100%),
+        url("images/hunza.jpg") center 60% / cover no-repeat;
+    }
+    .hero h1 { font-size: clamp(2.3rem, 5.6vw, 4.2rem); line-height: 1.08; }
+    .hero .lead { max-width: 34rem; color: rgba(255,255,255,.88); }
+    .jump-label { font-size: .9rem; color: rgba(255,255,255,.75); }
+    .jump {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .35rem 1rem .35rem .35rem;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 50rem;
+      color: #fff; text-decoration: none; font-weight: 500;
+      transition: background .2s, border-color .2s;
+    }
+    .jump img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+    .jump:hover { background: rgba(255,255,255,.14); border-color: #fff; color: #fff; }
+
+    @media (max-width: 767.98px) {
+      .hero {
+        min-height: 88vh;
+        background:
+          linear-gradient(180deg, rgba(12,47,44,.92) 0%, rgba(12,47,44,.80) 60%, rgba(12,47,44,.45) 100%),
+          url("images/hunza.jpg") center 60% / cover no-repeat;
+      }
+    }
+
+    /* Section headings */
+    .section-title { font-size: clamp(1.8rem, 3.6vw, 2.6rem); color: var(--pine); }
+    .section-sub { max-width: 32rem; }
+
+    /* Destination cards */
+    #destinations { background: var(--glacier); }
+    .dest-card {
+      border: 0; border-radius: 1.25rem; overflow: hidden; background: #fff;
+      box-shadow: 0 2px 6px rgba(12,47,44,.06), 0 12px 28px rgba(12,47,44,.08);
+    }
+    .dest-img { position: relative; overflow: hidden; }
+    .dest-img img { width: 100%; height: 230px; object-fit: cover; transition: transform .5s ease; display: block; }
+    .dest-card:hover .dest-img img { transform: scale(1.05); }
+    .dest-badge {
+      position: absolute; top: .9rem; left: .9rem;
+      background: rgba(12,47,44,.88); color: #fff;
+      padding: .3rem .8rem; border-radius: 50rem; font-size: .85rem; font-weight: 500;
+    }
+    .dest-place {
+      position: absolute; right: .9rem; bottom: .9rem;
+      background: #fff; color: var(--pine);
+      padding: .25rem .7rem; border-radius: 50rem; font-size: .8rem; font-weight: 700;
+    }
+    .spots { list-style: none; padding: 0; margin: 0 0 1rem; }
+    .spots li { display: flex; align-items: center; gap: .5rem; padding: .2rem 0; color: #4a5f5d; font-size: .95rem; }
+    .spots i { color: var(--apricot-deep); }
+    .price { font-size: 1.5rem; color: var(--teal); }
+
+    /* Why us */
+    .why-icon {
+      width: 56px; height: 56px; border-radius: 1rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--pine); color: var(--apricot); font-size: 1.5rem;
+    }
+
+    /* Tips */
+    #tips { background: var(--pine); color: #fff; }
+    #tips .accordion-item { background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,.18); }
+    #tips .accordion-button {
+      background: transparent; color: #fff; font-weight: 500; font-size: 1.1rem; box-shadow: none; padding-left: 0;
+    }
+    #tips .accordion-button:not(.collapsed) { color: var(--apricot); }
+    #tips .accordion-button::after { filter: invert(1); }
+    #tips .accordion-body { padding-left: 0; color: rgba(255,255,255,.85); }
+
+    /* Plan form */
+    #plan .form-card {
+      background: #fff; border-radius: 1.25rem; padding: 2rem;
+      box-shadow: 0 2px 6px rgba(12,47,44,.06), 0 16px 36px rgba(12,47,44,.10);
+    }
+    .form-control:focus, .form-select:focus { border-color: var(--teal); box-shadow: 0 0 0 .25rem rgba(15,118,110,.2); }
+
+    /* Footer */
+    footer { background: #08201e; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--apricot) !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .dest-img img, .jump { transition: none; }
+      .dest-card:hover .dest-img img { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand font-display" href="#top">
+        <i class="bi bi-compass me-2"></i>Wanderers PK
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-lg-4 me-auto">
+          <li class="nav-item"><a class="nav-link active" href="#top"><i class="bi bi-house me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#destinations"><i class="bi bi-geo-alt me-1"></i>Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact"><i class="bi bi-telephone me-1"></i>Contact</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-suitcase2 me-1"></i>Travel Tips
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#tips"><i class="bi bi-sun me-2"></i>Best Season</a></li>
+              <li><a class="dropdown-item" href="#tips"><i class="bi bi-bag-check me-2"></i>Packing List</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#tips"><i class="bi bi-shield-check me-2"></i>Safety Advice</a></li>
+            </ul>
+          </li>
+        </ul>
+        <form class="d-flex" role="search" id="searchForm">
+          <input class="form-control me-2" type="search" id="searchInput" placeholder="Search a place" aria-label="Search">
+          <button class="btn btn-pine" type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" class="hero">
+    <div class="container py-5">
+      <div class="row">
+        <div class="col-lg-7 text-center text-lg-start">
+          <h1 class="font-display">Meet the valleys of the north</h1>
+          <p class="lead mt-4">
+            From the green meadows of Swat to the apricot orchards of Hunza, we plan small-group trips
+            with local guides, comfortable stays and honest prices.
+          </p>
+          <div class="mt-4">
+            <a href="#destinations" class="btn btn-apricot btn-lg me-2 mt-2"><i class="bi bi-map me-2"></i>See Destinations</a>
+            <a href="#plan" class="btn btn-outline-light btn-lg mt-2"><i class="bi bi-envelope me-2"></i>Plan My Trip</a>
+          </div>
+          <p class="jump-label mt-5 mb-2">Jump straight to a valley</p>
+          <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
+            <a class="jump" href="#swat"><img src="images/swat.jpg" alt="">Swat</a>
+            <a class="jump" href="#hunza"><img src="images/hunza.jpg" alt="">Hunza</a>
+            <a class="jump" href="#naran"><img src="images/naran.jpg" alt="">Naran</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- DESTINATIONS -->
+  <main id="destinations" class="py-5">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <h2 class="section-title font-display">Popular Destinations</h2>
+        <p class="text-secondary mx-auto section-sub mb-0">Pick a valley, we handle the rest.</p>
+      </div>
+
+      <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3" id="cardRow">
+
+        <div class="col dest-col" id="swat" data-name="swat valley malam jabba">
+          <div class="card dest-card h-100">
+            <div class="dest-img">
+              <img src="images/swat.jpg" alt="Two men sitting on a rock in front of a waterfall in Swat">
+              <span class="dest-badge"><i class="bi bi-clock me-1"></i>4 days</span>
+              <span class="dest-place">Khyber Pakhtunkhwa</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h4 font-display">Swat Valley</h3>
+              <p class="text-secondary">Rivers, pine forests and the meadows of Malam Jabba, the easiest escape from Islamabad.</p>
+              <ul class="spots">
+                <li><i class="bi bi-geo-alt-fill"></i>Malam Jabba meadows</li>
+                <li><i class="bi bi-geo-alt-fill"></i>Swat river and pine forests</li>
+              </ul>
+              <p class="price fw-bold mb-0">Rs. 28,000 <small class="fw-normal text-muted fs-6">per person</small></p>
+            </div>
+            <div class="card-footer bg-transparent border-0 px-4 pb-4 pt-0">
+              <a href="#plan" class="btn btn-pine w-100" data-trip="Swat Valley"><i class="bi bi-calendar-check me-2"></i>Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col dest-col" id="hunza" data-name="hunza valley baltit attabad karakoram">
+          <div class="card dest-card h-100">
+            <div class="dest-img">
+              <img src="images/hunza.jpg" alt="River winding through the Hunza valley at dusk">
+              <span class="dest-badge"><i class="bi bi-clock me-1"></i>7 days</span>
+              <span class="dest-place">Gilgit-Baltistan</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h4 font-display">Hunza Valley</h3>
+              <p class="text-secondary">Baltit Fort, Attabad Lake and the Karakoram Highway with views of Rakaposhi.</p>
+              <ul class="spots">
+                <li><i class="bi bi-geo-alt-fill"></i>Baltit Fort</li>
+                <li><i class="bi bi-geo-alt-fill"></i>Attabad Lake</li>
+                <li><i class="bi bi-geo-alt-fill"></i>Karakoram Highway</li>
+              </ul>
+              <p class="price fw-bold mb-0">Rs. 65,000 <small class="fw-normal text-muted fs-6">per person</small></p>
+            </div>
+            <div class="card-footer bg-transparent border-0 px-4 pb-4 pt-0">
+              <a href="#plan" class="btn btn-pine w-100" data-trip="Hunza Valley"><i class="bi bi-calendar-check me-2"></i>Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col dest-col" id="naran" data-name="naran kaghan saif ul malook babusar">
+          <div class="card dest-card h-100">
+            <div class="dest-img">
+              <img src="images/naran.jpg" alt="Snow peaks reflected in a lake in Naran">
+              <span class="dest-badge"><i class="bi bi-clock me-1"></i>5 days</span>
+              <span class="dest-place">Khyber Pakhtunkhwa</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h4 font-display">Naran &amp; Kaghan</h3>
+              <p class="text-secondary">Lake Saif-ul-Malook, Babusar Top and cool summer nights beside the Kunhar river.</p>
+              <ul class="spots">
+                <li><i class="bi bi-geo-alt-fill"></i>Lake Saif-ul-Malook</li>
+                <li><i class="bi bi-geo-alt-fill"></i>Babusar Top</li>
+              </ul>
+              <p class="price fw-bold mb-0">Rs. 40,000 <small class="fw-normal text-muted fs-6">per person</small></p>
+            </div>
+            <div class="card-footer bg-transparent border-0 px-4 pb-4 pt-0">
+              <a href="#plan" class="btn btn-pine w-100" data-trip="Naran &amp; Kaghan"><i class="bi bi-calendar-check me-2"></i>Book Now</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <p id="noResults" class="text-center text-secondary mt-4 mb-0 d-none">
+        No destination matches your search. Try "Swat", "Hunza" or "Naran".
+      </p>
+    </div>
+  </main>
+
+  <!-- WHY US -->
+  <section class="py-5" id="why">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <h2 class="section-title font-display">Why travel with us</h2>
+      </div>
+      <div class="row g-4 text-center text-md-start">
+        <div class="col-md-4">
+          <span class="why-icon mb-3"><i class="bi bi-people"></i></span>
+          <h3 class="h5 fw-bold">Small groups</h3>
+          <p class="text-secondary mb-0">You get space, time at every stop and a guide who knows your name.</p>
+        </div>
+        <div class="col-md-4">
+          <span class="why-icon mb-3"><i class="bi bi-signpost-split"></i></span>
+          <h3 class="h5 fw-bold">Local guides</h3>
+          <p class="text-secondary mb-0">People from the valleys lead each trip, so you see more than the main viewpoint.</p>
+        </div>
+        <div class="col-md-4">
+          <span class="why-icon mb-3"><i class="bi bi-cash-coin"></i></span>
+          <h3 class="h5 fw-bold">Honest prices</h3>
+          <p class="text-secondary mb-0">The price per person is what you pay. No hidden costs added later.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAVEL TIPS -->
+  <section id="tips" class="py-5">
+    <div class="container py-4">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <h2 class="section-title font-display text-white">Travel tips</h2>
+          <p class="mb-0" style="color:rgba(255,255,255,.8)">Three things to sort out before you book.</p>
+        </div>
+        <div class="col-lg-8">
+          <div class="accordion accordion-flush" id="tipsAccordion">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#tip1" aria-expanded="true" aria-controls="tip1">
+                  <i class="bi bi-sun me-3"></i>Best season
+                </button>
+              </h3>
+              <div id="tip1" class="accordion-collapse collapse show" data-bs-parent="#tipsAccordion">
+                <div class="accordion-body">Summer, from May to September, is the safest window for Hunza and Naran. Swat is pleasant in spring and autumn too. Roads to high passes like Babusar Top close in winter.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tip2" aria-expanded="false" aria-controls="tip2">
+                  <i class="bi bi-bag-check me-3"></i>Packing list
+                </button>
+              </h3>
+              <div id="tip2" class="accordion-collapse collapse" data-bs-parent="#tipsAccordion">
+                <div class="accordion-body">Pack layers, a warm jacket for the evenings, comfortable walking shoes, sunscreen, a power bank and a reusable water bottle. Bring some cash, as ATMs are rare in the mountains.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tip3" aria-expanded="false" aria-controls="tip3">
+                  <i class="bi bi-shield-check me-3"></i>Safety advice
+                </button>
+              </h3>
+              <div id="tip3" class="accordion-collapse collapse" data-bs-parent="#tipsAccordion">
+                <div class="accordion-body">Check the weather and road status before you leave, travel in daylight, and stay with your group and guide. Carry your CNIC and share your plan with family.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAN MY TRIP -->
+  <section id="plan" class="py-5" style="background: var(--glacier);">
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+          <div class="text-center mb-4">
+            <h2 class="section-title font-display">Plan my trip</h2>
+            <p class="text-secondary mb-0">Tell us where and when. We reply with dates and a final price.</p>
+          </div>
+          <form class="form-card needs-validation" id="tripForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="fName" class="form-label fw-medium">Full name</label>
+                <input type="text" class="form-control" id="fName" required>
+                <div class="invalid-feedback">Enter your name.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="fEmail" class="form-label fw-medium">Email</label>
+                <input type="email" class="form-control" id="fEmail" required>
+                <div class="invalid-feedback">Enter a valid email address.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="fTrip" class="form-label fw-medium">Destination</label>
+                <select class="form-select" id="fTrip" required>
+                  <option value="" selected disabled>Choose a valley</option>
+                  <option>Swat Valley</option>
+                  <option>Hunza Valley</option>
+                  <option>Naran &amp; Kaghan</option>
+                </select>
+                <div class="invalid-feedback">Choose a destination.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="fPeople" class="form-label fw-medium">Number of travellers</label>
+                <input type="number" class="form-control" id="fPeople" min="1" max="20" value="2" required>
+                <div class="invalid-feedback">Enter a number between 1 and 20.</div>
+              </div>
+              <div class="col-12">
+                <label for="fMsg" class="form-label fw-medium">Anything we should know?</label>
+                <textarea class="form-control" id="fMsg" rows="3" placeholder="Preferred month, budget, food needs"></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-apricot btn-lg w-100"><i class="bi bi-send me-2"></i>Send enquiry</button>
+              </div>
+            </div>
+            <div class="alert alert-success mt-3 mb-0 d-none" id="formOk" role="status">
+              Thank you! We got your enquiry and will reply by email.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="text-light pt-5 pb-3">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h5 class="font-display fs-4"><i class="bi bi-compass me-2" style="color:var(--apricot)"></i>Wanderers PK</h5>
+          <p class="text-secondary">A student travel project by the Institute of Computing, KUST. Small groups, local guides, no hidden costs.</p>
+        </div>
+        <div class="col-md-3 col-6">
+          <h6 class="fw-bold mb-3">Explore</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#top" class="text-secondary">Home</a></li>
+            <li class="mb-2"><a href="#destinations" class="text-secondary">Destinations</a></li>
+            <li class="mb-2"><a href="#tips" class="text-secondary">Travel Tips</a></li>
+            <li class="mb-2"><a href="#plan" class="text-secondary">Plan My Trip</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-6">
+          <h6 class="fw-bold mb-3">Contact</h6>
+          <p class="mb-2 text-secondary"><i class="bi bi-geo-alt me-2"></i>Kohat, Khyber Pakhtunkhwa</p>
+          <p class="mb-2 text-secondary"><i class="bi bi-envelope me-2"></i>hello@wanderers.pk</p>
+          <p class="mb-3 text-secondary"><i class="bi bi-telephone me-2"></i>+92 300 1234567</p>
+          <a href="#" class="text-light fs-4 me-3" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-light fs-4 me-3" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="text-light fs-4 me-3" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-light fs-4" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <p class="text-center text-secondary small mb-0">&copy; 2026 Wanderers PK. CS371 Web Development, Lab 08.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Search: filter destination cards by name
+    document.getElementById('searchForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = document.getElementById('searchInput').value.trim().toLowerCase();
+      var shown = 0;
+      document.querySelectorAll('.dest-col').forEach(function (col) {
+        var match = !q || col.dataset.name.indexOf(q) !== -1;
+        col.classList.toggle('d-none', !match);
+        if (match) shown++;
+      });
+      document.getElementById('noResults').classList.toggle('d-none', shown !== 0);
+      document.getElementById('destinations').scrollIntoView();
+    });
+
+    // Book Now: pre-select the destination in the form
+    document.querySelectorAll('[data-trip]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.getElementById('fTrip').value = btn.getAttribute('data-trip').replace('&amp;', '&');
+      });
+    });
+
+    // Enquiry form: Bootstrap validation, no backend
+    var form = document.getElementById('tripForm');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        return;
+      }
+      form.reset();
+      form.classList.remove('was-validated');
+      document.getElementById('formOk').classList.remove('d-none');
+    });
+  </script>
+</body>
+</html>
